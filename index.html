@@ -83,7 +83,7 @@ p{margin-bottom:.8rem}
 .sources summary{cursor:pointer;font-weight:700;color:var(--teal)}
 .sources p,.sources ul,.sources .table-wrap{margin-top:.55rem}
 .sources ul,.sources p{margin-bottom:.3rem}
-.cost-toolbar,.table-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.85rem}
+.report-grid>*{min-width:0}.quantity-check{margin-top:1.2rem}.cost-toolbar,.table-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.85rem}
 .segmented{display:inline-flex;gap:.24rem;padding:.22rem;border:1px solid #d9e2de;border-radius:8px;background:#e9efeb}
 .segmented button,.view-controls button{font-size:.9rem;font-weight:650;border:0;background:none;padding:.52rem .7rem;border-radius:5px;color:var(--ink)}
 .segmented button[aria-pressed=true]{background:var(--teal);color:#fff}
@@ -173,7 +173,7 @@ th{font-weight:740}
         </div>
         <section class="summary-layout block">
           <div><p class="eyebrow">สรุปโครงการ</p><h2>อาคารเรียนและห้องปฏิบัติการ</h2><p class="lead">โครงการก่อสร้างอาคารเรียนและนวัตกรรมในวิทยาเขตปราจีนบุรี ครอบคลุมโครงสร้างคอนกรีตอัดแรงภายหลังบางส่วน งานสถาปัตยกรรม ลิฟต์ งานระบบอาคาร ถนน ทางเท้า และภูมิทัศน์ในเขตงาน</p><a class="text-link" href="#scope">ดูขอบเขตและเงื่อนไขประกวดราคา</a></div>
-          <aside class="decision"><p class="eyebrow">ข้อสรุปจากรายงาน R00</p><h3>ต้นทุนกรณีฐานสูงกว่าวงเงิน 6.99 ล้านบาท</h3><p>ประมาณการทั้งขอบเขตรวมเงินเผื่อและเทียบ VAT อยู่ที่ 186.54 ล้านบาท ควรยืนยันปริมาณตรวจรับและราคาจัดซื้อก่อนสรุปต้นทุนคงเหลือ งานโครงสร้าง สถาปัตยกรรม และไฟฟ้ารวมราว 79% ของต้นทุนทางตรง</p><p class="decision-status">ข้อมูล ณ 30 ธันวาคม 2569 · ยังไม่พบสัญญาลงนามหรือยอดตรวจรับในชุดข้อมูล</p></aside>
+          <aside class="decision"><p class="eyebrow">ข้อสรุปจากรายงาน R01</p><h3>ต้นทุนราคาตลาดสูงกว่าวงเงิน 16.59–21.02 ล้านบาท</h3><p>ประมาณการรวมเงินเผื่อและ VAT อยู่ที่ 196.14 ล้านบาทเมื่อใช้ปริมาณตรวจจากแบบ และ 200.57 ล้านบาทเมื่อใช้ปริมาณ BOQ ยังไม่รวมกำไร ราคาราว 53% ของต้นทุนทางตรงยังต้องยืนยันด้วยใบเสนอราคา</p><p class="decision-status">ข้อมูล ณ 30 ธันวาคม 2569 · ยังไม่พบสัญญาลงนามหรือยอดตรวจรับในชุดข้อมูล</p></aside>
         </section>
       </div>
     </section>
@@ -220,16 +220,17 @@ th{font-weight:740}
       <details class="sources"><summary>เอกสารอ้างอิง</summary><ul><li>1. TOR.pdf หน้า 3 และประกาศมหาวิทยาลัยลงวันที่ 18 พฤศจิกายน 2569</li><li>เอกสารประกวดราคา 04/2570 ข้อ 5, 7–10, 12 และแบบสัญญาก่อสร้าง contract_22.pdf</li><li>Attach_TOR_5–9.pdf แบบโครงสร้าง สถาปัตยกรรม ไฟฟ้า สุขาภิบาลและดับเพลิง และปรับอากาศ</li></ul></details>
     </section>
     <section id="cost" class="page frame block" hidden aria-labelledby="title-cost">
-      <div class="section-head"><p class="eyebrow">ประมาณการ ณ 30 ธันวาคม 2569</p><h1 id="title-cost">รายงานต้นทุน</h1><p>ประมาณการ R00 ใช้ปริมาณ BOQ ทั้งขอบเขต และเทียบยอดบนฐานภาษีเดียวกัน</p></div>
-      <div class="cost-toolbar"><div class="segmented" aria-label="ฐานภาษี"><button type="button" data-tax="gross" aria-pressed="true">เทียบรวม VAT 7%</button><button type="button" data-tax="net" aria-pressed="false">ก่อน VAT</button></div><label for="scenario">กรณีต้นทุน <select id="scenario"><option value="base">ฐาน</option><option value="low">ต่ำ</option><option value="high">สูง</option></select></label></div>
+      <div class="section-head"><p class="eyebrow">ประมาณการ ณ 30 ธันวาคม 2569</p><h1 id="title-cost">รายงานต้นทุน</h1><p>ประมาณการ R01 เทียบราคา BOQ กับราคาตลาด และตรวจปริมาณหลักกับแบบก่อสร้าง ยังไม่รวมกำไร</p></div>
+      <div class="cost-toolbar"><div class="segmented" aria-label="ฐานภาษี"><button type="button" data-tax="gross" aria-pressed="true">เทียบรวม VAT 7%</button><button type="button" data-tax="net" aria-pressed="false">ก่อน VAT</button></div><label for="scenario">กรณีต้นทุน <select id="scenario"><option value="market">ราคาตลาด · ปริมาณ BOQ</option><option value="checked">ราคาตลาด · ปริมาณตรวจจากแบบ</option><option value="boq">ราคา BOQ · ปริมาณ BOQ</option></select></label></div>
       <div id="cost-metrics" class="metrics cost-metrics" aria-live="polite"></div>
       <div class="report-grid">
         <section class="panel cost-comparison"><h2>เปรียบเทียบวงเงิน</h2><p class="muted" id="cost-tax-note"></p><div id="cost-bars" class="bar-chart"></div><dl class="spec compact" id="cost-breakdown"></dl><p class="muted" id="scenario-note"></p></section>
-        <section class="panel"><h2>ต้นทุนทางตรงแยกหมวด</h2><p class="muted">ฐาน BOQ · ล้านบาทก่อน VAT</p><div class="table-wrap"><table><thead><tr><th scope="col">หมวดงาน</th><th scope="col">ทางตรง</th><th scope="col">สัดส่วน</th></tr></thead><tbody id="direct-rows"></tbody></table></div></section>
+        <section class="panel"><h2>ต้นทุนทางตรงแยกหมวด</h2><p class="muted">ล้านบาทก่อน VAT</p><div class="table-wrap"><table><thead><tr><th scope="col">หมวดงาน</th><th scope="col">ราคา BOQ</th><th scope="col">ราคาตลาด</th><th scope="col">ต่าง</th><th scope="col">ตลาด ตามปริมาณตรวจ</th></tr></thead><tbody id="direct-rows"></tbody></table></div></section>
       </div>
-      <details class="sources"><summary>รายละเอียดต้นทุนทางอ้อมกรณีฐาน 18.038 ล้านบาท</summary><div class="table-wrap"><table><thead><tr><th scope="col">รายการ</th><th scope="col">ล้านบาทก่อน VAT</th></tr></thead><tbody id="indirect-rows"></tbody></table></div></details>
+      <details class="sources"><summary>รายละเอียดต้นทุนทางอ้อม 24.839 ล้านบาท</summary><div class="table-wrap"><table><thead><tr><th scope="col">รายการ</th><th scope="col">ล้านบาทก่อน VAT</th></tr></thead><tbody id="indirect-rows"></tbody></table></div></details>
+      <section class="panel quantity-check"><h2>ผลตรวจปริมาณหลักกับแบบ</h2><p class="muted">ถอดซ้ำจากแบบ PDF ความคลาดเคลื่อนโดยประมาณ 5–10% ควรถอดซ้ำจาก CAD ก่อนใช้ตัดสินใจ</p><div class="table-wrap"><table><thead><tr><th scope="col">รายการ</th><th scope="col">BOQ</th><th scope="col">ตรวจจากแบบ</th><th scope="col">ต่าง</th></tr></thead><tbody id="quantity-rows"></tbody></table></div></section>
       <div class="notice"><strong>ข้อมูลที่ต้องใช้ปิดยอดงานคงเหลือ</strong><p>ใช้ BOQ สัญญาล่าสุดหักปริมาณที่ตรวจรับรายรายการ แล้วคูณราคาจัดซื้อและค่าแรงที่ยืนยันแล้ว เพิ่มต้นทุนทางอ้อมตามเดือนที่เหลือ และกระทบยอดกับรายได้คงเหลือบนขอบเขตเดียวกัน</p></div>
-      <details class="sources"><summary>ที่มาราคาและประมาณการ</summary><ul><li>แบบ บก.01 และ ปร.4 · ราคากลาง 185,849,464.79 บาท คำนวณ 4 พฤศจิกายน 2569</li><li>แบบ ปร.1, ปร.3 และสรุป BOQ · ต้นทุนตรงฐาน 153,234,652.68 บาท ตัวคูณ Factor F 1.2012 และค่าใช้จ่ายพิเศษตามประกาศ 1,784,000 บาท</li><li>รายงานต้นทุนก่อสร้างงานที่เหลือ R00 · ต้นทุนทางอ้อม กรณีต่ำ–ฐาน–สูง และเงินเผื่อ 2% ของต้นทุนทางตรง</li></ul></details>
+      <details class="sources"><summary>ที่มาราคาและประมาณการ</summary><ul><li>แบบ บก.01 และ ปร.4 · ราคากลาง 185,849,464.79 บาท คำนวณ 4 พฤศจิกายน 2569</li><li>แบบ ปร.1, ปร.3 และสรุป BOQ · ต้นทุนตรงฐาน 153,234,652.68 บาท ตัวคูณ Factor F 1.2012 และค่าใช้จ่ายพิเศษตามประกาศ 1,784,000 บาท</li><li>รายงานต้นทุน R01 · ราคาตลาดจากราคาวัสดุกระทรวงพาณิชย์ จ.ปราจีนบุรี (ส.ค. 2569) ราคาหน้าร้านออนไลน์ และค่าแรงตาม ว480/2569 รายการที่ไม่พบราคาอ้างอิงใช้ราคา BOQ ไปก่อน</li><li>ต้นทุนทางอ้อมคิดจากบุคลากรและสิ่งอำนวยความสะดวกที่ TOR กำหนด ระยะเวลา 23 เดือน รวมทาวเวอร์เครนและประกันบุคคลที่ 3 แล้ว เงินเผื่อ 2% ของต้นทุนทางตรง</li></ul></details>
     </section>
     <section id="schedule" class="page frame block" hidden aria-labelledby="title-schedule">
       <div class="section-head"><p class="eyebrow">แผนตามเอกสารประกวดราคา</p><h1 id="title-schedule">แผนงานและงวดเงิน</h1><p>690 วันตามหนังสือแจ้งเริ่มงาน · 24 งวด · แสดงสัดส่วนเงินงวดตามแผน</p></div>
@@ -12021,53 +12022,33 @@ th{font-weight:740}
   ]);
   var budget = 17955e4;
   var benchmark = 18584946479e-2;
-  var material = 12366075637e-2;
-  var labor = 2957389631e-2;
+  var indirectTotal = 24838782.67;
   var scenarios = {
-    low: { name: "\u0E15\u0E48\u0E33", materials: -0.04, labor: -0.02, months: 23, note: "\u0E04\u0E48\u0E32\u0E27\u0E31\u0E2A\u0E14\u0E38 \u22124% \u0E04\u0E48\u0E32\u0E41\u0E23\u0E07 \u22122% \u0E43\u0E0A\u0E49\u0E40\u0E27\u0E25\u0E32 23 \u0E40\u0E14\u0E37\u0E2D\u0E19" },
-    base: { name: "\u0E10\u0E32\u0E19", materials: 0, labor: 0, months: 23, note: "\u0E43\u0E0A\u0E49\u0E04\u0E48\u0E32\u0E27\u0E31\u0E2A\u0E14\u0E38\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E41\u0E23\u0E07\u0E15\u0E32\u0E21 BOQ \u0E43\u0E0A\u0E49\u0E40\u0E27\u0E25\u0E32 23 \u0E40\u0E14\u0E37\u0E2D\u0E19" },
-    high: { name: "\u0E2A\u0E39\u0E07", materials: 0.05, labor: 0.05, months: 25, note: "\u0E04\u0E48\u0E32\u0E27\u0E31\u0E2A\u0E14\u0E38\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E41\u0E23\u0E07 +5% \u0E43\u0E0A\u0E49\u0E40\u0E27\u0E25\u0E32 25 \u0E40\u0E14\u0E37\u0E2D\u0E19" }
+    market: { name: "ราคาตลาด", direct: 159425449.57, note: "ราคาตลาด คูณปริมาณตาม BOQ ใช้เวลา 23 เดือน" },
+    checked: { name: "ปริมาณตรวจ", direct: 155363626.03, note: "ราคาตลาด คูณปริมาณตรวจจากแบบเฉพาะรายการที่ตรวจแล้ว รายการอื่นใช้ BOQ" },
+    boq: { name: "ราคา BOQ", direct: 153234652.68, note: "ราคาและปริมาณตาม BOQ ใช้เวลา 23 เดือน" }
   };
-  var directRows = [
-    ["\u0E42\u0E04\u0E23\u0E07\u0E2A\u0E23\u0E49\u0E32\u0E07", 48.805],
-    ["\u0E2A\u0E16\u0E32\u0E1B\u0E31\u0E15\u0E22\u0E01\u0E23\u0E23\u0E21", 48.943],
-    ["\u0E2A\u0E38\u0E02\u0E32\u0E20\u0E34\u0E1A\u0E32\u0E25\u0E41\u0E25\u0E30\u0E14\u0E31\u0E1A\u0E40\u0E1E\u0E25\u0E34\u0E07", 8.991],
-    ["\u0E44\u0E1F\u0E1F\u0E49\u0E32\u0E41\u0E25\u0E30\u0E2A\u0E37\u0E48\u0E2D\u0E2A\u0E32\u0E23", 23.376],
-    ["\u0E1B\u0E23\u0E31\u0E1A\u0E2D\u0E32\u0E01\u0E32\u0E28\u0E41\u0E25\u0E30\u0E23\u0E30\u0E1A\u0E32\u0E22\u0E2D\u0E32\u0E01\u0E32\u0E28", 11.942],
-    ["\u0E25\u0E34\u0E1F\u0E15\u0E4C", 5.3],
-    ["\u0E1C\u0E31\u0E07\u0E1A\u0E23\u0E34\u0E40\u0E27\u0E13\u0E41\u0E25\u0E30\u0E07\u0E32\u0E19\u0E20\u0E32\u0E22\u0E19\u0E2D\u0E01", 5.877]
-  ];
-  var indirectRows = [
-    ["\u0E17\u0E35\u0E21\u0E1A\u0E23\u0E34\u0E2B\u0E32\u0E23\u0E41\u0E25\u0E30\u0E04\u0E27\u0E1A\u0E04\u0E38\u0E21\u0E07\u0E32\u0E19", 6.555],
-    ["\u0E2A\u0E33\u0E19\u0E31\u0E01\u0E07\u0E32\u0E19\u0E41\u0E25\u0E30\u0E2A\u0E32\u0E18\u0E32\u0E23\u0E13\u0E39\u0E1B\u0E42\u0E20\u0E04\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27", 2.3],
-    ["\u0E04\u0E27\u0E32\u0E21\u0E1B\u0E25\u0E2D\u0E14\u0E20\u0E31\u0E22 \u0E22\u0E32\u0E21 \u0E41\u0E25\u0E30\u0E2A\u0E34\u0E48\u0E07\u0E41\u0E27\u0E14\u0E25\u0E49\u0E2D\u0E21", 1.955],
-    ["\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E41\u0E25\u0E30\u0E1E\u0E37\u0E49\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E48\u0E27\u0E19\u0E01\u0E25\u0E32\u0E07", 1.38],
-    ["\u0E15\u0E31\u0E49\u0E07\u0E41\u0E25\u0E30\u0E23\u0E37\u0E49\u0E2D\u0E16\u0E2D\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22\u0E07\u0E32\u0E19", 0.65],
-    ["\u0E1B\u0E23\u0E30\u0E2A\u0E32\u0E19\u0E41\u0E1A\u0E1A\u0E41\u0E25\u0E30\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23\u0E2A\u0E48\u0E07\u0E21\u0E2D\u0E1A", 0.5],
-    ["\u0E17\u0E33\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E30\u0E2D\u0E32\u0E14\u0E41\u0E25\u0E30\u0E02\u0E19\u0E40\u0E28\u0E29\u0E01\u0E48\u0E2D\u0E19\u0E2A\u0E48\u0E07\u0E21\u0E2D\u0E1A", 0.25],
-    ["\u0E04\u0E48\u0E32\u0E18\u0E23\u0E23\u0E21\u0E40\u0E19\u0E35\u0E22\u0E21\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E04\u0E49\u0E33\u0E1B\u0E23\u0E30\u0E01\u0E31\u0E19", 0.38],
-    ["\u0E14\u0E2D\u0E01\u0E40\u0E1A\u0E35\u0E49\u0E22\u0E40\u0E07\u0E34\u0E19\u0E17\u0E38\u0E19\u0E2B\u0E21\u0E38\u0E19\u0E40\u0E27\u0E35\u0E22\u0E19", 0.9],
-    ["\u0E40\u0E04\u0E23\u0E19\u0E41\u0E25\u0E30\u0E10\u0E32\u0E19\u0E40\u0E04\u0E23\u0E19", 1.38],
-    ["\u0E1B\u0E23\u0E30\u0E01\u0E31\u0E19\u0E04\u0E27\u0E32\u0E21\u0E23\u0E31\u0E1A\u0E1C\u0E34\u0E14\u0E15\u0E48\u0E2D\u0E1A\u0E38\u0E04\u0E04\u0E25\u0E20\u0E32\u0E22\u0E19\u0E2D\u0E01", 0.288],
-    ["\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E2A\u0E33\u0E19\u0E31\u0E01\u0E07\u0E32\u0E19\u0E43\u0E2B\u0E0D\u0E48\u0E08\u0E31\u0E14\u0E2A\u0E23\u0E23", 1],
-    ["\u0E04\u0E48\u0E32\u0E40\u0E02\u0E49\u0E32\u0E1A\u0E23\u0E34\u0E01\u0E32\u0E23\u0E0A\u0E48\u0E27\u0E07\u0E23\u0E31\u0E1A\u0E1B\u0E23\u0E30\u0E01\u0E31\u0E19", 0.5]
-  ];
+  var directRows = [["โครงสร้าง", 48.805, 51.633, 49.857], ["สถาปัตยกรรม", 48.943, 51.06, 48.774], ["สุขาภิบาลและดับเพลิง", 8.991, 10.143, 10.143], ["ไฟฟ้าและสื่อสาร", 23.376, 23.459, 23.459], ["ปรับอากาศและระบายอากาศ", 11.942, 11.84, 11.84], ["ลิฟต์", 5.3, 5.3, 5.3], ["ผังบริเวณและงานภายนอก", 5.877, 5.99, 5.99]];
+  var indirectRows = [["บุคลากรประจำโครงการ", 10.17], ["สำนักงานสนามและสิ่งอำนวยความสะดวก", 2.328], ["สาธารณูปโภคและค่าใช้จ่ายสำนักงาน", 2.726], ["เครื่องจักรและอุปกรณ์ส่วนกลาง รวมทาวเวอร์เครน", 3.211], ["ความปลอดภัย รปภ. และความสะอาด", 1.745], ["ทดสอบ สำรวจ และเอกสาร", 0.767], ["ประกัน หลักประกัน และการเงิน", 2.392], ["สำนักงานใหญ่และรับประกันผลงาน", 1.5]];
+  var quantityRows = [["คอนกรีตฐานราก (ลบ.ม.)", 1066, 1212], ["คอนกรีตผนัง W1 (ลบ.ม.)", 448, 574], ["ไม้แบบผนัง W1 (ตร.ม.)", 3553, 4652], ["คอนกรีตชั้น 2 f'c 280 (ลบ.ม.)", 327, 29], ["ไม้แบบชั้น 6–9 (ตร.ม.)", 6965, 3731], ["ผนังสำเร็จรูปแผ่นโค้ง (ตร.ม.)", 2125, 1092], ["ผนังสำเร็จรูปแผ่นเรียบเจาะรู (ตร.ม.)", 1090, 1305], ["เสาเข็ม Ø800 (ต้น)", 200, 200]];
   function writeTable(id2, rows) {
     document.querySelector(id2).innerHTML = rows.map(
       ([label, ...values]) => '<tr><th scope="row">' + label + "</th>" + values.map((value) => "<td>" + value + "</td>").join("") + "</tr>"
     ).join("");
   }
+  var signed = (x, digits) => (x > 0 ? "+" : "") + num(x, digits);
   writeTable("#direct-rows", [
-    ...directRows.map(([name, amount]) => [name, num(amount, 3), num(amount * 1e8 / (material + labor)) + "%"]),
-    ["\u0E23\u0E27\u0E21\u0E01\u0E48\u0E2D\u0E19\u0E1B\u0E31\u0E14\u0E40\u0E28\u0E29\u0E23\u0E32\u0E22\u0E2B\u0E21\u0E27\u0E14", num((material + labor) / 1e6, 3), "100.00%"]
+    ...directRows.map(([name, boq, market, checked]) => [name, num(boq, 3), num(market, 3), signed(market - boq, 3), num(checked, 3)]),
+    ["รวม", num(scenarios.boq.direct / 1e6, 3), num(scenarios.market.direct / 1e6, 3), signed((scenarios.market.direct - scenarios.boq.direct) / 1e6, 3), num(scenarios.checked.direct / 1e6, 3)]
   ]);
-  writeTable("#indirect-rows", [...indirectRows.map(([name, amount]) => [name, num(amount, 3)]), ["\u0E23\u0E27\u0E21", "18.038"]]);
+  writeTable("#indirect-rows", [...indirectRows.map(([name, amount]) => [name, num(amount, 3)]), ["รวม", num(indirectTotal / 1e6, 3)]]);
+  writeTable("#quantity-rows", quantityRows.map(([name, boq, drawing]) => [name, num(boq, 0), num(drawing, 0), signed((drawing / boq - 1) * 100, 0) + "%"]));
   var gross = true;
   var scenarioSelect = document.querySelector("#scenario");
   function showCosts() {
     const scenario = scenarios[scenarioSelect.value];
-    const direct = material * (1 + scenario.materials) + labor * (1 + scenario.labor);
-    const indirect = 5848e3 + 53e4 * scenario.months;
+    const direct = scenario.direct;
+    const indirect = indirectTotal;
     const reserve = direct * 0.02;
     const cost = direct + indirect + reserve;
     const taxRate = gross ? 1.07 : 1;
